@@ -1,0 +1,81 @@
+import { z } from "zod";
+
+import { ZGroupSegments } from '@algonomia/ts-shared';
+import {
+  alternateSchema,
+  basketSchema,
+  dTXSignSchema,
+  dTXStepSchema,
+  expirationSchema,
+  natureSchema,
+  taxRateMultiplicationSchema, typeOfDifferenceSchema,
+} from '../std/dtx-enums.zod.ts';
+import { between0and1Schema, finNumberSchema } from '../std/std-types.zod.ts';
+
+export const dTXDataSegmentSchema = z.object({
+  id: z.any().optional(),
+  additional_data: z.any().optional(),
+  dtx_entity_segmentation: ZGroupSegments,
+  dtx_level_1: z.string().toLowerCase().trim().transform(str => str.replace(/\s+/g, ' ')),
+  dtx_level_2: z.string().toLowerCase().trim().transform(str => str.replace(/\s+/g, ' ')),
+  dtx_level_3: z.string().toLowerCase().trim().transform(str => str.replace(/\s+/g, ' ')),
+  dtx_level_4: z.string().toLowerCase().trim().transform(str => str.replace(/\s+/g, ' ')),
+  dtx_level_5: z.string().toLowerCase().trim().transform(str => str.replace(/\s+/g, ' ')),
+  dtx_alternate_1: z.string().toLowerCase().trim().transform(str => str.replace(/\s+/g, ' ')).pipe(alternateSchema),
+  dtx_alternate_2: z.string().toLowerCase().trim().transform(str => str.replace(/\s+/g, ' ')).pipe(alternateSchema),
+  dtx_free_account_segmentation: ZGroupSegments,
+  dtx_type_of_difference: z.string().toLowerCase().trim().transform(str => str.replace(/\s+/g, ' ')).pipe(typeOfDifferenceSchema),
+  dtx_primary_account: z.string().toLowerCase().trim().transform(str => str.replace(/\s+/g, ' ')),
+  dtx_sub_account: z.string().toLowerCase().trim().transform(str => str.replace(/\s+/g, ' ')),
+  dtx_nature: z.string().toLowerCase().trim().transform(str => str.replace(/\s+/g, ' ')).pipe(natureSchema),
+  dtx_step: z.string().toLowerCase().trim().transform(str => str.replace(/\s+/g, ' ')).pipe(dTXStepSchema),
+  dtx_sign: z.string().toLowerCase().trim().transform(str => str.replace(/\s+/g, ' ')).pipe(dTXSignSchema),
+  dtx_expiration: z.string().toLowerCase().trim().transform(str => str.replace(/\s+/g, ' ')).pipe(expirationSchema),
+  dtx_basket: z.string().toLowerCase().trim().transform(str => str.replace(/\s+/g, ' ')).pipe(basketSchema),
+  dtx_tax_rate_multiplication: z.string().toLowerCase().trim().transform(str => str.replace(/\s+/g, ' ')).pipe(taxRateMultiplicationSchema),
+  local_currency: z.number().int().optional()
+});
+
+export const dTXDataValueSchema = z.object({
+  dtx_prior_year_income_core_base: finNumberSchema.optional(),
+  dtx_prior_year_income_non_core_base: finNumberSchema.optional(),
+  dtx_final_values_core_base: finNumberSchema.optional(),
+  dtx_final_values_non_core_base: finNumberSchema.optional(),
+  dtx_opening_base: finNumberSchema.optional(),
+  dtx_perimeter_entry_base: finNumberSchema.optional(),
+  dtx_change_in_consolidation_method_base: finNumberSchema.optional(),
+  dtx_change_in_accounting_policy_base: finNumberSchema.optional(),
+  dtx_dividends_paid_base: finNumberSchema.optional(),
+  dtx_income_core_base: finNumberSchema.optional(),
+  dtx_income_non_core_base: finNumberSchema.optional(),
+  dtx_opening_correction_pnl_base: finNumberSchema.optional(),
+  dtx_oci_base: finNumberSchema.optional(),
+  dtx_in_year_change_in_scope_base: finNumberSchema.optional(),
+  dtx_reclass_and_other_base: finNumberSchema.optional(),
+  dtx_perimeter_exit_base: finNumberSchema.optional(),
+  dtx_cta_base: finNumberSchema.optional(),
+  dtx_closing_base: finNumberSchema.optional(),
+  dtx_opening_tax_rate: between0and1Schema.optional().nullable(),
+  dtx_annual_tax_rate: between0and1Schema.optional().nullable(),
+  dtx_closing_tax_rate: between0and1Schema.optional().nullable(),
+  dtx_opening_tax: finNumberSchema.optional(),
+  dtx_perimeter_entry_tax: finNumberSchema.optional(),
+  dtx_change_in_consolidation_method_tax: finNumberSchema.optional(),
+  dtx_change_in_accounting_policy_tax: finNumberSchema.optional(),
+  dtx_dividends_paid_tax: finNumberSchema.optional(),
+  dtx_true_up_pnl_core_tax: finNumberSchema.optional(),
+  dtx_true_up_pnl_non_core_tax: finNumberSchema.optional(),
+  dtx_income_core_tax: finNumberSchema.optional(),
+  dtx_income_non_core_tax: finNumberSchema.optional(),
+  dtx_change_in_tax_rate_pnl_tax: finNumberSchema.optional(),
+  dtx_opening_correction_pnl_tax: finNumberSchema.optional(),
+  dtx_oci_tax: finNumberSchema.optional(),
+  dtx_change_in_tax_rate_oci_tax: finNumberSchema.optional(),
+  dtx_in_year_change_in_scope_tax: finNumberSchema.optional(),
+  dtx_reclass_and_other_tax: finNumberSchema.optional(),
+  dtx_perimeter_exit_tax: finNumberSchema.optional(),
+  dtx_cta_tax: finNumberSchema.optional(),
+  dtx_closing_tax: finNumberSchema.optional(),
+});
+
+export const dTXDataSchema = dTXDataSegmentSchema.and(dTXDataValueSchema);

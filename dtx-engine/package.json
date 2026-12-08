@@ -1,0 +1,43 @@
+{
+    "name": "@algonomia/dtx-engine",
+    "version": "1.0.0",
+    "author": "Algonomia - Youssef BALMA",
+    "contributors": [
+        "Algonomia - Walid ELJAAFARI",
+        "Algonomia - Brice GUILLAUME"
+    ],
+    "description": "Deferred tax computations: rule matching, deferred tax report, tax computation and tax proof.",
+    "license": "AGPL-3.0-only",
+    "type": "module",
+    "sideEffects": false,
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        },
+        "./package.json": "./package.json"
+    },
+    "files": [
+        "dist"
+    ],
+    "engines": {
+        "node": ">=24"
+    },
+    "scripts": {
+        "build": "rm -rf dist && tsc -p tsconfig.build.json",
+        "typecheck": "tsc -p tsconfig.json",
+        "test": "vitest run",
+        "test:golden": "vitest run --config vitest.golden.config.ts",
+        "test:golden:coverage": "vitest run --config vitest.golden.config.ts --coverage.enabled"
+    },
+    "dependencies": {
+        "@algonomia/ts-shared": "file:../submodules/ts-shared",
+        "zod": "^4.6.6"
+    },
+    "devDependencies": {
+        "@types/node": "^26.6.4",
+        "@vitest/coverage-v8": "^5.1.1",
+        "typescript": "~6.0.3",
+        "vitest": "^5.0.3"
+    }
+}

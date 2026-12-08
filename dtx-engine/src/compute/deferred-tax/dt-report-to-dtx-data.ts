@@ -1,0 +1,45 @@
+import type { TDTXDeferredTaxReportLine } from './interface.ts';
+import type { TDTXData } from '../../input/data.interfaces.ts';
+
+export function dtReportToDtxData(deferredTaxReport: TDTXDeferredTaxReportLine): TDTXData {
+    return {
+        id: null,
+
+        dtx_nature: deferredTaxReport.dtx_nature,
+        dtx_sign: deferredTaxReport.dtx_sign,
+        dtx_basket: deferredTaxReport.dtx_basket,
+        dtx_entity_segmentation: deferredTaxReport.dtx_entity_segmentation,
+        dtx_level_1: deferredTaxReport.dtx_level_1,
+        dtx_level_2: deferredTaxReport.dtx_level_2,
+        dtx_level_3: deferredTaxReport.dtx_level_3,
+        dtx_level_4: deferredTaxReport.dtx_level_4,
+        dtx_level_5: deferredTaxReport.dtx_level_5,
+        dtx_alternate_1: deferredTaxReport.dtx_alternate_1,
+        dtx_alternate_2: deferredTaxReport.dtx_alternate_2,
+        dtx_free_account_segmentation: deferredTaxReport.dtx_free_account_segmentation,
+        dtx_type_of_difference: deferredTaxReport.dtx_type_of_difference,
+        dtx_primary_account: deferredTaxReport.dtx_primary_account,
+        dtx_sub_account: deferredTaxReport.dtx_sub_account,
+        dtx_step: deferredTaxReport.dtx_step,
+        dtx_expiration: deferredTaxReport.dtx_expiration,
+        dtx_tax_rate_multiplication: deferredTaxReport.dtx_tax_rate_multiplication,
+        dtx_prior_year_income_core_base: deferredTaxReport.prior_year_income_core,
+        dtx_prior_year_income_non_core_base: deferredTaxReport.prior_year_income_non_core,
+        dtx_final_values_core_base: deferredTaxReport.final_values_core,
+        dtx_final_values_non_core_base: deferredTaxReport.final_values_non_core,
+        dtx_opening_base: deferredTaxReport.opening,
+        dtx_perimeter_entry_base: deferredTaxReport.perimeter_entry,
+        dtx_change_in_consolidation_method_base: deferredTaxReport.change_in_consolidation_method,
+        dtx_change_in_accounting_policy_base: deferredTaxReport.change_in_accounting_policy,
+        dtx_dividends_paid_base: deferredTaxReport.dividends_paid,
+        dtx_income_core_base: deferredTaxReport.income_input_core,
+        dtx_income_non_core_base: deferredTaxReport.income_input_non_core,
+        dtx_opening_correction_pnl_base: deferredTaxReport.opening_correction_pnl,
+        dtx_oci_base: deferredTaxReport.oci,
+        dtx_in_year_change_in_scope_base: deferredTaxReport.in_year_change_in_scope,
+        dtx_reclass_and_other_base: deferredTaxReport.reclass_and_other,
+        dtx_perimeter_exit_base: deferredTaxReport.perimeter_exit,
+        dtx_cta_base: deferredTaxReport.cta,
+        dtx_closing_base: deferredTaxReport.closing,
+    }
+}

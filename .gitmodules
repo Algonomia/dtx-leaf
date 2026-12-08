@@ -1,0 +1,3 @@
+[submodule "submodules/ts-shared"]
+	path = submodules/ts-shared
+	url = https://github.com/Algonomia/ts-shared.git
